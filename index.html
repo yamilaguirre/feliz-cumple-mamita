@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumpleaños Mamita Rossio 🌸</title>
+  <meta name="description" content="Una página especial para celebrar el cumpleaños de Mamita Rossio. Con todo nuestro amor.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════ LOADING SCREEN ═══════════════════ -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-petals">
+        <span class="petal p1"></span>
+        <span class="petal p2"></span>
+        <span class="petal p3"></span>
+        <span class="petal p4"></span>
+        <span class="petal p5"></span>
+      </div>
+      <h1 class="loader-name">Rossio</h1>
+      <p class="loader-sub">Preparando algo especial para ti…</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ SCROLL PROGRESS BAR ═══════════════════ -->
+  <div id="scroll-progress"></div>
+
+  <!-- ═══════════════════ AUDIO CONTROL ═══════════════════ -->
+  <button id="audio-btn" aria-label="Reproducir música">
+    <div class="audio-waves">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <span class="audio-label">Música</span>
+  </button>
+  <audio id="bg-music" preload="auto">
+    <source src="image/EUPHORIA - OSITO DORMILON - Agrupación Euphoria Bolivia.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ═══════════════════ FLOATING PETALS (global) ═══════════════════ -->
+  <div id="floating-petals" aria-hidden="true"></div>
+
+  <!-- ═══════════════════ 1. ENVELOPE SECTION ═══════════════════ -->
+  <section id="envelope-section">
+    <div class="envelope-wrapper">
+      <p class="envelope-hint">Toca para abrir</p>
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-card" id="envelope-card">
+          <div class="card-inner">
+            <svg class="card-flower top-left" viewBox="0 0 60 60" width="50" height="50"><circle cx="30" cy="15" r="10" fill="#F4A0B5" opacity=".6"/><circle cx="15" cy="30" r="10" fill="#FFD6E0" opacity=".6"/><circle cx="45" cy="30" r="10" fill="#E8C4B8" opacity=".6"/><circle cx="22" cy="42" r="10" fill="#BA90C6" opacity=".5"/><circle cx="38" cy="42" r="10" fill="#F4A0B5" opacity=".5"/><circle cx="30" cy="28" r="6" fill="#D4A574"/></svg>
+            <h2>Feliz Cumpleaños</h2>
+            <p class="card-name">Mamita Rossio</p>
+            <p class="card-age">50 años</p>
+            <svg class="card-flower bottom-right" viewBox="0 0 60 60" width="50" height="50"><circle cx="30" cy="15" r="10" fill="#F4A0B5" opacity=".6"/><circle cx="15" cy="30" r="10" fill="#FFD6E0" opacity=".6"/><circle cx="45" cy="30" r="10" fill="#E8C4B8" opacity=".6"/><circle cx="22" cy="42" r="10" fill="#BA90C6" opacity=".5"/><circle cx="38" cy="42" r="10" fill="#F4A0B5" opacity=".5"/><circle cx="30" cy="28" r="6" fill="#D4A574"/></svg>
+          </div>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 2. LETTER SECTION ═══════════════════ -->
+  <section id="letter-section" class="section-cream">
+    <div class="letter-paper">
+      <p class="letter-date">31 de Marzo, 2026</p>
+      <p class="letter-greeting">Querida Mamita,</p>
+      <div class="letter-body" id="typewriter-text"></div>
+      <p class="letter-signature" id="letter-signature">Con todo mi amor,<br><span>Yamil</span></p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 3. AGE COUNTER SECTION ═══════════════════ -->
+  <section id="counter-section" class="section-dark">
+    <div class="counter-container">
+      <div class="sparkle-field" aria-hidden="true"></div>
+      <span class="counter-number" id="age-counter">0</span>
+      <p class="counter-label">Años de Amor, Alegría<br>y Bendiciones</p>
+      <div class="counter-decoration">
+        <svg viewBox="0 0 200 20" width="200" height="20">
+          <line x1="0" y1="10" x2="80" y2="10" stroke="#D4A574" stroke-width="1"/>
+          <circle cx="100" cy="10" r="4" fill="#D4A574"/>
+          <line x1="120" y1="10" x2="200" y2="10" stroke="#D4A574" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 4. TIMELINE SECTION ═══════════════════ -->
+  <section id="timeline-section" class="section-cream">
+    <h2 class="section-title fade-in">Nuestros Momentos Juntos</h2>
+    <p class="section-subtitle fade-in">Cada recuerdo es un tesoro</p>
+    <div class="timeline">
+      <div class="timeline-line" id="timeline-line"></div>
+
+      <div class="timeline-item left fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <img src="image/DSC00176.JPG" alt="Recuerdo familiar" loading="lazy">
+          <div class="timeline-card-body">
+            <span class="timeline-year">Los primeros recuerdos</span>
+            <p>Esos momentos que el tiempo no puede borrar. Tu sonrisa siempre iluminando todo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <img src="image/IMG-20181020-WA0050.jpg" alt="Recuerdo 2018" loading="lazy">
+          <div class="timeline-card-body">
+            <span class="timeline-year">2018</span>
+            <p>Juntos creando memorias que duran para siempre.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item left fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <img src="image/IMG-20190131-WA0020.jpg" alt="Recuerdo 2019" loading="lazy">
+          <div class="timeline-card-body">
+            <span class="timeline-year">2019</span>
+            <p>Cada año a tu lado es un regalo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <img src="image/20190330_143956(0).jpg" alt="Recuerdo familiar" loading="lazy">
+          <div class="timeline-card-body">
+            <span class="timeline-year">2019</span>
+            <p>Momentos sencillos que se vuelven extraordinarios contigo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item left fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <img src="image/IMG-20200113-WA0004.jpg" alt="Recuerdo 2020" loading="lazy">
+          <div class="timeline-card-body">
+            <span class="timeline-year">2020</span>
+            <p>Tu fortaleza nos enseñó que todo es posible.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <img src="image/20230820_122308.jpg" alt="Recuerdo 2023" loading="lazy">
+          <div class="timeline-card-body">
+            <span class="timeline-year">2023</span>
+            <p>Los años pasan, pero tu amor solo crece más fuerte.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item left fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <img src="image/20240331_131354.jpg" alt="Recuerdo 2024" loading="lazy">
+          <div class="timeline-card-body">
+            <span class="timeline-year">2024</span>
+            <p>Celebrando la vida junto a la mejor mamá del mundo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <img src="image/20250331_141050.jpg" alt="Recuerdo 2025" loading="lazy">
+          <div class="timeline-card-body">
+            <span class="timeline-year">2025</span>
+            <p>Hoy celebramos 50 años de una mujer increíble.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 5. GALLERY SECTION ═══════════════════ -->
+  <section id="gallery-section" class="section-light">
+    <h2 class="section-title fade-in">Recuerdos que Atesoro</h2>
+    <p class="section-subtitle fade-in">Cada foto guarda un pedacito de nuestro amor</p>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in" data-src="image/IMG_0023.jpg"><img src="image/IMG_0023.jpg" alt="Recuerdo familiar" loading="lazy"></div>
+      <div class="gallery-item fade-in" data-src="image/IMG_0024.jpg"><img src="image/IMG_0024.jpg" alt="Recuerdo familiar" loading="lazy"></div>
+      <div class="gallery-item fade-in" data-src="image/IMG_0029.jpg"><img src="image/IMG_0029.jpg" alt="Recuerdo familiar" loading="lazy"></div>
+      <div class="gallery-item fade-in" data-src="image/IMG_0925.jpg"><img src="image/IMG_0925.jpg" alt="Recuerdo familiar" loading="lazy"></div>
+      <div class="gallery-item fade-in" data-src="image/IMG_4259.jpg"><img src="image/IMG_4259.jpg" alt="Recuerdo familiar" loading="lazy"></div>
+      <div class="gallery-item fade-in" data-src="image/20250616_144933.jpg"><img src="image/20250616_144933.jpg" alt="Recuerdo familiar" loading="lazy"></div>
+      <div class="gallery-item fade-in" data-src="image/Screenshot_20231007_224248_WhatsApp.png"><img src="image/Screenshot_20231007_224248_WhatsApp.png" alt="Recuerdo familiar" loading="lazy"></div>
+      <div class="gallery-item fade-in" data-src="image/Screenshot_20250527_094446_WhatsApp.png"><img src="image/Screenshot_20250527_094446_WhatsApp.png" alt="Recuerdo familiar" loading="lazy"></div>
+      <div class="gallery-item fade-in" data-src="image/IMG-20190717-WA0053.jpg"><img src="image/IMG-20190717-WA0053.jpg" alt="Recuerdo familiar" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+    <img id="lightbox-img" src="" alt="Foto ampliada">
+  </div>
+
+  <!-- ═══════════════════ 6. VIDEO SECTION ═══════════════════ -->
+  <section id="video-section" class="section-dark">
+    <h2 class="section-title fade-in">Momentos en Movimiento</h2>
+    <p class="section-subtitle fade-in">Pequeños instantes que valen una eternidad</p>
+    <div class="video-showcase">
+      <div class="video-frame fade-in">
+        <video controls playsinline preload="metadata" poster="image/20240331_131354.jpg">
+          <source src="image/20240128_122845.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-grid">
+        <div class="video-frame small fade-in">
+          <video controls playsinline preload="metadata">
+            <source src="image/IMG_0023.MP4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-frame small fade-in">
+          <video controls playsinline preload="metadata">
+            <source src="image/IMG_0029.MP4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-frame small fade-in">
+          <video controls playsinline preload="metadata">
+            <source src="image/IMG_0925.MP4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 7. CAKE SECTION ═══════════════════ -->
+  <section id="cake-section" class="section-cream">
+    <h2 class="section-title fade-in">Pide un Deseo</h2>
+    <p class="section-subtitle fade-in">Toca cada velita para apagarla</p>
+    <div class="cake-container fade-in">
+      <div class="cake">
+        <div class="candles">
+          <div class="candle" data-index="0"><div class="flame"><div class="flame-inner"></div></div><div class="candle-body"></div></div>
+          <div class="candle" data-index="1"><div class="flame"><div class="flame-inner"></div></div><div class="candle-body"></div></div>
+          <div class="candle" data-index="2"><div class="flame"><div class="flame-inner"></div></div><div class="candle-body"></div></div>
+          <div class="candle" data-index="3"><div class="flame"><div class="flame-inner"></div></div><div class="candle-body"></div></div>
+          <div class="candle" data-index="4"><div class="flame"><div class="flame-inner"></div></div><div class="candle-body"></div></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-base"></div>
+      </div>
+      <p class="cake-message" id="cake-message">🎂 ¡Feliz Cumpleaños, Mamita! 🎂</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 8. SCRATCH CARD SECTION ═══════════════════ -->
+  <section id="scratch-section" class="section-light">
+    <h2 class="section-title fade-in">Raspa y Descubre</h2>
+    <p class="section-subtitle fade-in">Hay un mensaje escondido para ti</p>
+    <div class="scratch-container fade-in">
+      <div class="scratch-card" id="scratch-card">
+        <div class="scratch-message">
+          <p>El mejor regalo de<br>la vida es tenerte<br>como mamá</p>
+          <svg viewBox="0 0 60 60" width="40" height="40"><path d="M30 50 C30 50 5 35 5 20 C5 10 15 5 30 18 C45 5 55 10 55 20 C55 35 30 50 30 50Z" fill="#F4A0B5"/></svg>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 9. BALLOONS SECTION ═══════════════════ -->
+  <section id="balloons-section" class="section-dark">
+    <h2 class="section-title fade-in">Globos de Amor</h2>
+    <p class="section-subtitle fade-in">Toca cada globo para descubrir un mensaje</p>
+    <div class="balloons-container" id="balloons-container">
+      <div class="balloon" data-msg="Eres la mejor mamá del mundo" style="--hue:340;--delay:0s;--x:10%"><div class="balloon-body"></div><div class="balloon-string"></div></div>
+      <div class="balloon" data-msg="Tu sonrisa ilumina nuestros días" style="--hue:280;--delay:0.5s;--x:25%"><div class="balloon-body"></div><div class="balloon-string"></div></div>
+      <div class="balloon" data-msg="Gracias por tanto amor" style="--hue:320;--delay:1s;--x:40%"><div class="balloon-body"></div><div class="balloon-string"></div></div>
+      <div class="balloon" data-msg="50 años de pura magia" style="--hue:200;--delay:0.3s;--x:55%"><div class="balloon-body"></div><div class="balloon-string"></div></div>
+      <div class="balloon" data-msg="Siempre en mi corazón" style="--hue:30;--delay:0.8s;--x:70%"><div class="balloon-body"></div><div class="balloon-string"></div></div>
+      <div class="balloon" data-msg="Te admiro cada día más" style="--hue:160;--delay:0.2s;--x:85%"><div class="balloon-body"></div><div class="balloon-string"></div></div>
+    </div>
+    <div class="balloon-popup" id="balloon-popup">
+      <p id="balloon-popup-text"></p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 10. PHOTO BOOTH SECTION ═══════════════════ -->
+  <section id="photobooth-section" class="section-cream">
+    <h2 class="section-title fade-in">Una Foto Juntos</h2>
+    <p class="section-subtitle fade-in">Ni la distancia podrá separar el amor que te tengo, mamita</p>
+    <div class="photobooth-container fade-in">
+      <div class="photobooth-preview" id="photobooth-preview">
+        <video id="camera-feed" autoplay playsinline muted></video>
+        <img id="yamil-overlay" src="image/imagenyamil.PNG" alt="Yamil" draggable="false">
+        <canvas id="photobooth-canvas" style="display:none;"></canvas>
+        <div class="photobooth-frame-text">Feliz Cumpleaños Mamita Rossio</div>
+      </div>
+      <div class="photobooth-controls">
+        <button id="start-camera" class="btn-rose">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Activar Cámara
+        </button>
+        <button id="capture-photo" class="btn-rose" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          Tomar Foto
+        </button>
+        <button id="download-photo" class="btn-rose" style="display:none;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar Foto
+        </button>
+      </div>
+      <div id="photo-result" class="photo-result" style="display:none;">
+        <img id="result-img" alt="Foto juntos">
+        <p class="photo-result-text">Ni la distancia podrá separar el amor que te tengo, mamita.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ 11. CLOSING SECTION ═══════════════════ -->
+  <section id="closing-section">
+    <div class="closing-content">
+      <div class="closing-hearts" aria-hidden="true">
+        <span class="heart h1">♥</span>
+        <span class="heart h2">♥</span>
+        <span class="heart h3">♥</span>
+        <span class="heart h4">♥</span>
+        <span class="heart h5">♥</span>
+      </div>
+      <h2 class="closing-title">Te amamos,<br><span>Mamita Rossio</span></h2>
+      <p class="closing-age">Felices 50 años</p>
+      <div class="closing-line"></div>
+      <p class="closing-message">Gracias por ser nuestra luz, nuestra fuerza y nuestro hogar.<br>Que este nuevo año de vida esté lleno de amor, salud y felicidad.</p>
+      <p class="closing-signature">Con todo nuestro amor,<br><span>Tu familia</span></p>
+    </div>
+    <canvas id="confetti-canvas"></canvas>
+  </section>
+
+  <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
