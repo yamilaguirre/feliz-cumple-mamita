@@ -85,15 +85,15 @@
   });
 
   /* ═══════════════════ 6. TYPEWRITER EFFECT ═══════════════════ */
-  const letterText = `Hoy es un día muy especial, porque celebramos la vida de la mujer más increíble que conozco: tú.
+  const letterText = `Hoy y este sábado es un día muy especial, porque celebramos la vida pero la vida de la mamita más amorosa del mundo! : tú.
 
 Hace 50 años el mundo recibió a alguien que lo cambiaría todo con su amor, su fuerza y su sonrisa. Cada día agradezco tenerte como mamá.
 
-Aunque la distancia nos separe en este momento, quiero que sepas que mi corazón siempre está contigo. No hay kilómetros que puedan borrar todo lo que has hecho por mí, todo lo que me has enseñado, todo lo que significas.
+Aunque la distancia nos separe en este momento, fuera de fronteras mi corazoncito siempre está contigo y te extraña mucho mamita. No hay kilómetros que puedan borrar todo lo que has hecho por mí, todo lo que me has enseñado, todo lo que significas.
 
-Eres mi ejemplo, mi refugio y mi mayor orgullo. Gracias por cada sacrificio, cada abrazo y cada palabra de aliento.
+Eres mi ejemplo, mi refugio. Gracias por cada sacrificio, cada abrazo y cada palabra de aliento.
 
-¡Feliz cumpleaños, mamita! Que este nuevo año de vida te traiga toda la felicidad que mereces.`;
+¡Feliz cumpleaños, mamita! Que este nuevo año de vida te traiga toda la felicidad que mereces diosito siempre te me bendiga y te llene de salud y esas sonrisas que nos alegran y endulzan a todos en nuestra familia.`;
 
   let typewriterStarted = false;
 
@@ -420,18 +420,71 @@ Eres mi ejemplo, mi refugio y mi mayor orgullo. Gracias por cada sacrificio, cad
     yamilImg.onload = () => {
       const yH = h * 0.7;
       const yW = yamilImg.width * (yH / yamilImg.height);
-      ctx.save();
-      ctx.translate(w, 0);
-      ctx.scale(-1, 1);
-      ctx.drawImage(yamilImg, w * 0.05, h - yH, yW, yH);
-      ctx.restore();
 
-      ctx.fillStyle = 'rgba(45, 27, 78, 0.6)';
-      ctx.fillRect(0, h - 50, w, 50);
-      ctx.font = `${Math.max(w * 0.028, 14)}px Dancing Script, cursive`;
+      // Draw Yamil on the LEFT side of the visible image.
+      // Canvas is in flipped coords, so left-visible = high-x in canvas coords.
+      const xLeft = w * 0.05; // 5% margin from the left edge of the visible image
+      // In flipped coords the x origin is at the right, so: canvasX = w - xLeft - yW
+      ctx.drawImage(yamilImg, w - xLeft - yW, h - yH, yW, yH);
+
+      // ── Bottom banner ──────────────────────────────────────────
+      const bannerH = Math.max(70, h * 0.13);
+      ctx.fillStyle = 'rgba(30, 15, 55, 0.82)';
+      ctx.fillRect(0, h - bannerH, w, bannerH);
+
+      // Main message (line 1)
+      const fontSize1 = Math.max(w * 0.026, 13);
+      ctx.font = `${fontSize1}px Dancing Script, cursive`;
       ctx.fillStyle = '#FFD6E0';
       ctx.textAlign = 'center';
-      ctx.fillText('Feliz Cumpleaños Mamita Rossio ♥', w / 2, h - 18);
+      ctx.fillText('Ni la distancia podrá separar el amor que te tengo, mamita ♥', w / 2, h - bannerH + bannerH * 0.42);
+
+      // Chile message (line 2)
+      const fontSize2 = Math.max(w * 0.024, 12);
+      ctx.font = `600 ${fontSize2}px Poppins, sans-serif`;
+      ctx.fillStyle = '#E8CDB0';
+      ctx.fillText('Saludos y mucho amor desde Chile!', w / 2, h - bannerH + bannerH * 0.78);
+
+      // ── Chilean flag (top-right corner) ───────────────────────
+      const flagW = Math.max(80, w * 0.1);
+      const flagH = flagW * (2 / 3);
+      const flagX = w - flagW - Math.max(12, w * 0.015);
+      const flagY = Math.max(12, h * 0.015);
+      const half = flagH / 2;
+      const squareW = half; // square side = half the flag height
+
+      // White top stripe
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(flagX + squareW, flagY, flagW - squareW, half);
+
+      // Red bottom stripe
+      ctx.fillStyle = '#D52B1E';
+      ctx.fillRect(flagX, flagY + half, flagW, half);
+
+      // Blue square
+      ctx.fillStyle = '#0039A6';
+      ctx.fillRect(flagX, flagY, squareW, half);
+
+      // White star in the blue square
+      const starCx = flagX + squareW / 2;
+      const starCy = flagY + half / 2;
+      const starR = squareW * 0.32;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      for (let i = 0; i < 5; i++) {
+        const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+        const innerAngle = angle + (2 * Math.PI) / 10;
+        if (i === 0) ctx.moveTo(starCx + starR * Math.cos(angle), starCy + starR * Math.sin(angle));
+        else ctx.lineTo(starCx + starR * Math.cos(angle), starCy + starR * Math.sin(angle));
+        ctx.lineTo(starCx + starR * 0.4 * Math.cos(innerAngle), starCy + starR * 0.4 * Math.sin(innerAngle));
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // Thin border around the flag
+      ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(flagX, flagY, flagW, flagH);
 
       capturedDataUrl = boothCanvas.toDataURL('image/png');
       resultImg.src = capturedDataUrl;
